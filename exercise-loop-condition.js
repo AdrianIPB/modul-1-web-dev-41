@@ -86,6 +86,7 @@ let num5, a, b, fiboRes;
 num5 = 15;
 a = 0;
 b = 1;
+//a and b are counted as the first sequence.
 for (i = 1; i <= num5; i++) {
   fiboRes = a + b;
   b = a;
