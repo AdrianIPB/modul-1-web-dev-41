@@ -1,0 +1,28 @@
+<script>
+  let result;
+  const input = prompt("Insert the first number."); //prompt's datatype is string.
+//   alternative. const input = Number(prompt("Insert the number"));
+  const input2 = prompt("Insert the second number.");
+  const input3 = prompt("Insert the operator (+, -, *, /, %)");
+
+  switch (input3) {
+    case "+":
+      //prompt inputs use String data type. use Number() to change it to number/integer
+      result = Number(input) + Number(input2);
+      break;
+    case "-":
+      result = Number(input) - Number(input2);
+      break;
+    case "*":
+      result = Number(input) * Number(input2);
+      break;
+    case "/":
+      result = Number(input) / Number(input2);
+      break;
+    case "%":
+      result = Number(input) % Number(input2);
+      break;
+  }
+
+  alert(`${input} ${input3} ${input2} = ${result}`);
+</script>

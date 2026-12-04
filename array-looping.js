@@ -17,7 +17,7 @@ for (let item of drink) {
 //item variable indicates the items within the array.
 //can use 'break' to stop the loop.
 
-// .forEach((value/item, index/idx)) : cannot return a new array
+// .forEach((variable1 = value/item, variable2 = index/idx)) : cannot return a new array
 const numbers = [20, 40, 100];
 
 numbers.forEach((value, index) => {
