@@ -127,5 +127,5 @@ const splitFunc = function (string) {
 };
 
 console.log(splitFunc("Hello World"));
-// .split(<separator>, limit) A method t split a string into arrays of words.
+// .split(<separator>, limit) A method to split a string into arrays of words.
 // Can be limited with a number to determine the amount.
