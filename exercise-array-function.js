@@ -38,7 +38,7 @@ const triCount = function (height) {
   for (let i = 1; i < height; i++) {
     let space = "";
     for (let j = 1; j <= i; j++) {
-      space += +adder + " ";
+      space += adder + " ";
       adder++; //increment throughout the loop. Won't be reset to 1.
     }
     console.log(space.trim());
