@@ -8,7 +8,7 @@ const sortNum = function (...array) {
   let totalArr = 0;
   for (let i = 0; i < array.length; i++) {
     if (array[i] > highest) {
-      //1. 10 > 10 x, 2. 55 > 10 -> perimeter = 55, ... 79 > 32 ends the loop.
+      //when i = 1 -> 3 > 15 x ->
       highest = array[i];
     } else if (array[i] < lowest) {
       lowest = array[i];
@@ -23,7 +23,23 @@ const sortNum = function (...array) {
   ];
 };
 console.log(sortNum(12, 5, 23, 18, 4, 45, 32));
+// console.log((sortNum(15, 3, 5, 1, 7, 9)));
 // .toFixed(<num>) to adjust the amount of numbers behind the decimal.
+
+//using sort method.
+
+function sortMethod(numbs) {
+  let sortedNumArr = numbs.sort((a, b) => a - b); //creates a new array.
+  let reducedNumArr = numbs.reduce(
+    (prevValue, currentValue) => prevValue + currentValue,
+    0 /*0 is initial value.*/,
+  ); //sum of all items.
+  let lowSort = sortedNumArr[0];
+  let highSort = sortedNumArr[sortedNumArr.length - 1];
+  let average = reducedNumArr / numbs.length;
+  return [lowSort, highSort, average.toFixed(3)];
+}
+console.log(sortMethod([100, 2, 10, 55, 3, 44, 32]));
 
 //2.
 console.log("\nSoal 2.");
@@ -40,6 +56,29 @@ const fruitSort = function (...fruitArr) {
   console.log(secondArr.join(", "));
 };
 fruitSort("apple", "banana", "cherry", "date");
+
+//Other answer:
+console.log("\nJawaban lain Soal 2.");
+function ConcateArrString(arrStr) {
+  let lastStr = arrStr.pop(); //separate the last string into a different variable.
+  console.log(`${arrStr.join(", ")}, and ${lastStr}`);
+}
+ConcateArrString(["Anggur", "Jeruk", "Nanas", "Mangga", "Teh"]);
+
+//Other answer 2:
+function ConcateArrString2(arrStr) {
+  let concateStr = ""; //declare an empty string.
+
+  arrStr.forEach((val, idx) => {
+    if (idx === arrStr.length - 1) {
+      concateStr += `and ${val}`;
+    } else {
+      concateStr += `${val}, `;
+    } //<string> + <string> = <string><string>;
+  });
+  console.log(concateStr);
+}
+ConcateArrString2(["Anggur", "Jeruk", "Nanas", "Mangga", "Teh"]);
 
 //3.
 
@@ -91,6 +130,19 @@ const countArray = function (...plusArr) {
 };
 countArray(1, 2, 3, 3, 2, 1);
 
+console.log("\nJawaban lain soal 4.");
+
+function sumToArray(arr1, arr2) {
+  const sumArr = [];
+
+  for (let i = 0; i < arr1.length; i++) {
+    sumArr.push(arr1[i] + arr2[i]);
+  }
+
+  return sumArr;
+}
+console.log(sumToArray([1, 2, 3], [3, 2, 1]));
+
 //5.
 // const angka1 = [1, 2, 3];
 // const angka2 = [4, 5, 6];
@@ -115,6 +167,17 @@ const numAdder = function (n) {
 numAdder(4);
 numAdder(7);
 
+//Jawaban lain Soal 5.
+console.log("\nSoal 5 other answers: ");
+
+function addItemArray(arrNum, newItem) {
+  if (!arrNum.includes(newItem)) {
+    arrNum.push(newItem);
+  }
+  return arrNum;
+}
+console.log(addItemArray([1, 2, 3, 4], 4));
+
 //Soal 6.
 
 console.log("\nSoal 6.");
@@ -129,6 +192,20 @@ const mixedArray = function (...array_1) {
   return count;
 };
 console.log(mixedArray("3", 1, "string", null, false, undefined, 2));
+
+//Other answer for Soal 6.
+
+function sumMixArr(mixArray) {
+  let totalNum = 0;
+  mixArray.forEach((value) => {
+    // console.log(value); to test whether the looping works or not.
+    if (typeof value === "number") {
+      totalNum += value;
+    }
+  });
+  return totalNum;
+}
+console.log(sumMixArr(["3", 1, 2, 4]));
 
 //7.
 
@@ -185,6 +262,22 @@ const dupeFinder = function (...array_3) {
 };
 dupeFinder(1, 2, 2, 3, 3, 3, 4, 4, 5);
 
+//Other answer soal 9.
+
+function findDuper(arrNumbers) {
+  const doubleNum = [];
+  arrNumbers.forEach((value) => {
+    if (
+      arrNumbers.indexOf(value) !== arrNumbers.lastIndexOf(value) &&
+      doubleNum.includes(value) === false
+    ) {
+      doubleNum.push(value);
+    }
+  });
+  return doubleNum;
+}
+console.log(findDuper([1, 2, 2, 2, 3, 4, 5, 5]));
+
 //Soal 10.
 
 console.log("\nSoal 10.");
@@ -216,7 +309,7 @@ const diffArr = function (arr1, arr2) {
   }
   console.log(tempArr);
 };
-diffArr([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]);
+diffArr([1, 2, 3, 4, 5], [3, 4, 5, 6, 7]); //array input for a parameter
 
 // Soal 11.
 
@@ -311,3 +404,8 @@ for (let i = 0; i < test.length; i++) {
   test2.push(test[indextNumTest]);
 }
 console.log(test2);
+
+let str1 = "hello";
+let str2 = "hi";
+let str3 = str1 + str2;
+console.log(str3); //hellohi
