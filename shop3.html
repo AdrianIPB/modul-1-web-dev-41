@@ -1,0 +1,45 @@
+<script>
+  class Product {
+    constructor(name, price, stock) {
+      this.name = name;
+      this.price = price;
+      this.stock = stock;
+    }
+  }
+
+  const products = [
+    new Product("Indomie", 2000, 20),
+    new Product("Pisang", 10000, 10),
+    new Product("Yoghurt", 50000, 50),
+  ];
+
+  let printProducts = "";
+
+  products.forEach((menu, index) => {
+    printProducts += `${index + 1}. ${menu?.name}: Rp.${menu?.price} (${menu?.stock}) \n`;
+  });
+
+  // create a looping to the first prompt when there's an input error.
+  do {
+    var input = prompt(`${printProducts} \n Select product numbers to buy:`); //input == the random value.
+
+    if (input < 1 || input > products.length) {
+      alert("Product not found");
+    }
+  } while (input < 1 || input > products.length);
+
+  let choosenProduct = products[input - 1];
+
+  do {
+    var quantity = prompt("Input Quantity:");
+
+    if (quantity > choosenProduct.stock) alert("Insufficient Product Stock.");
+  } while (quantity > choosenProduct.stock);
+
+  let totalPrice = quantity * choosenProduct.price;
+
+  alert(
+    `${choosenProduct?.name}: ${quantity} x ${choosenProduct.price} = Rp.${totalPrice.toLocaleString("id-ID")}`,
+  );
+  // let receipt = stockPrice(input2);
+</script>
