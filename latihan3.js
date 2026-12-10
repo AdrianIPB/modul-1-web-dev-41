@@ -16,22 +16,29 @@ class RekeningBank {
   set tarikTunai(jumlah) {
     if (this.saldo < jumlah) {
       console.log("Saldo tidak mencukupi");
-    } else {
+      return "";
+    } else if (this.saldo >= jumlah) {
       this.saldo -= jumlah;
     }
   }
 
-  transferTunai(jumlah, rekeningTujuan) {
-    for (let i = 0; i < rekeningTujuan.length; i++) {
-      rekeningTujuan[i].saldo += this.saldo;
+  transfer(jumlah, rekeningTujuan) {
+    //method untuk transfer uang.
+    if (jumlah > this.saldo) console.log("tidak bisa transfer");
+    else if (this.saldo > 0) {
+      rekeningTujuan.saldo += jumlah;
+      this.saldo -= jumlah;
+      return rekeningTujuan.saldo;
     }
   }
 }
 
-const daftarBank = new RekeningBank("001", "Rin", 10000);
+const daftarBankA = new RekeningBank("001", "Rin", 100000);
+const daftarBankB = new RekeningBank("002", "Min", 50000);
 
 // console.log(daftarBank); //output test: RekeningBank {noRek: '001', nama: 'Rin', saldo}
-
 //daftarBank.setorTunai = 20000; //20000 masuk ke parameter jumlah, jadi this.saldo[10000] + 20000.
-daftarBank.tarikTunai = 20000;
-console.log(daftarBank);
+daftarBankA.tarikTunai = 5000;
+console.log(daftarBankA);
+daftarBankA.transfer(11000, daftarBankB); //method A transfer uang 2000 ke B.
+console.log(daftarBankA.saldo, daftarBankB.saldo);
