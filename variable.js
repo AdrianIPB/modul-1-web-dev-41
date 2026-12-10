@@ -58,5 +58,3 @@ const teamName = "Mal";
   console.log("first output: ", teamName); //let and const  == sawuk, var == Sawuk
 }
 console.log("second poutput: ", teamName); //let and const == mal, var == Sawuk
-
-
